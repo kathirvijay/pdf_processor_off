@@ -29,7 +29,7 @@ const initTemplateModel = (sequelize) => {
       type: DataTypes.UUID,
       allowNull: false,
       field: 'user_id',
-      references: { model: 'users', key: 'id' },
+      references: { model: { tableName: 'users', schema: 'doccanvas' }, key: 'id' },
     },
     isPublic: {
       type: DataTypes.BOOLEAN,
@@ -44,7 +44,7 @@ const initTemplateModel = (sequelize) => {
       type: DataTypes.UUID,
       allowNull: true,
       field: 'standardized_template_id',
-      references: { model: 'standardized_templates', key: 'id' },
+      references: { model: { tableName: 'standardized_templates', schema: 'doccanvas' }, key: 'id' },
     },
     settings: {
       type: DataTypes.JSONB,
@@ -76,7 +76,7 @@ const initTemplateModel = (sequelize) => {
       type: DataTypes.UUID,
       allowNull: true,
       field: 'parent_template_id',
-      references: { model: 'templates', key: 'id' },
+      references: { model: { tableName: 'templates', schema: 'doccanvas' }, key: 'id' },
     },
     isActive: {
       type: DataTypes.BOOLEAN,

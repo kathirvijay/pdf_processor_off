@@ -23,7 +23,7 @@ async function resolveStaticUserIdFromDb(sequelize) {
   if (process.env.STATIC_USER_ID && process.env.STATIC_USER_ID.trim() !== '') {
     return process.env.STATIC_USER_ID.trim();
   }
-  const rows = await sequelize.query('SELECT id FROM users LIMIT 1', { type: QueryTypes.SELECT });
+  const rows = await sequelize.query('SELECT id FROM doccanvas.users LIMIT 1', { type: QueryTypes.SELECT });
   if (rows && rows[0] && rows[0].id) {
     process.env.STATIC_USER_ID = rows[0].id;
     console.log('  → Using first user from database as static user (set STATIC_USER_ID in .env to override).');

@@ -5,11 +5,16 @@ let sequelize;
 const connectDB = async () => {
   try {
     const databaseUrl = process.env.DATABASE_URL ||
-      `postgresql://${process.env.DB_USER || 'postgres'}:${process.env.DB_PASSWORD || 'postgres'}@${process.env.DB_HOST || 'localhost'}:${process.env.DB_PORT || 5432}/${process.env.DB_NAME || 'pdf_processor'}`;
+      `postgresql://${process.env.DB_USER || 'postgres'}:${process.env.DB_PASSWORD || 'postgres'}@${process.env.DB_HOST || 'localhost'}:${process.env.DB_PORT || 5432}/${process.env.DB_NAME || 'doccanvas'}`;
 
     sequelize = new Sequelize(databaseUrl, {
       dialect: 'postgres',
       logging: false,
+      schema: 'doccanvas',
+      searchPath: 'doccanvas',
+      define: {
+        schema: 'doccanvas'
+      },
       pool: {
         max: 5,
         min: 0,
