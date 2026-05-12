@@ -14,13 +14,13 @@ const initGeneratedPdfModel = (sequelize) => {
       type: DataTypes.UUID,
       allowNull: false,
       field: 'template_id',
-      references: { model: 'templates', key: 'id' },
+      references: { model: { tableName: 'templates', schema: 'doccanvas' }, key: 'id' },
     },
     userId: {
       type: DataTypes.UUID,
       allowNull: false,
       field: 'user_id',
-      references: { model: 'users', key: 'id' },
+      references: { model: { tableName: 'users', schema: 'doccanvas' }, key: 'id' },
     },
     fileName: {
       type: DataTypes.STRING,

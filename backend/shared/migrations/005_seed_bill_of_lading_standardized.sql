@@ -1,5 +1,5 @@
 -- Seed: Bill of Lading standardized template with allowed key-value pairs.
-INSERT INTO standardized_templates (name, slug, description, key_value_pairs, is_active)
+INSERT INTO doccanvas.standardized_templates (name, slug, description, key_value_pairs, is_active)
 VALUES (
   'Bill of Lading',
   'bill-of-lading',
