@@ -6,6 +6,7 @@ This document provides a complete, step-by-step guide to setting up the project 
 - **Node.js** (v18 or higher recommended)
 - **PostgreSQL** (v13 or higher recommended)
 - **pgAdmin** or another PostgreSQL database client
+- **Python** (v3.0 or higher required for PDF cell extraction)
 
 ---
 
@@ -66,12 +67,34 @@ The backend handles template generation, PDF manipulation, and database connecti
    npm install
    ```
 
-### Step 2.3: Start the Backend Server
-1. In the same terminal, run:
+### Step 2.3: Install Python (If Not Installed)
+If your system does not already have Python installed, you must install it for the PDF machine-vision features to work:
+1. Download Python 3.x from the [official Python website](https://www.python.org/downloads/).
+2. **CRITICAL STEP**: When running the installer, you **MUST** check the box at the bottom that says **"Add python.exe to PATH"** (or "Add Python to environment variables").
+3. Click "Install Now" and finish the setup.
+4. Restart your terminal completely before proceeding.
+
+### Step 2.4: Install Python Dependencies
+1. Navigate to the backend scripts directory:
+   ```bash
+   cd D:\java\pdf_processor_off\backend\scripts
+   ```
+2. Install the required Python packages:
+   ```bash
+   pip install -r requirements.txt
+   ```
+   *(This installs `PyMuPDF` which is required for extracting tables and form fields from PDFs).*
+
+### Step 2.5: Start the Backend Server
+1. Navigate back to the `backend` directory if you aren't already there:
+   ```bash
+   cd D:\java\pdf_processor_off\backend
+   ```
+2. Run the development server:
    ```bash
    npm run dev
    ```
-2. You should see logs confirming that the Gateway, Template Service, PDF Service, and CSV Service have all successfully started and connected to the database.
+3. You should see logs confirming that the Gateway, Template Service, PDF Service, and CSV Service have all successfully started and connected to the database.
 
 ---
 

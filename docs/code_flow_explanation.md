@@ -12,6 +12,7 @@ The "PDF Processor Off" project utilizes a decoupled architecture, dividing resp
 - **Template Service (Port 5002)**: Manages CRUD (Create, Read, Update, Delete) operations for templates stored in the shared PostgreSQL database.
 - **PDF Service (Port 5003)**: Responsible for the actual PDF rendering. It takes template JSON data and injected variables, constructs an HTML DOM, and utilizes Puppeteer (headless Chrome) to print it to a binary PDF stream.
 - **CSV Service (Port 5004)**: Processes uploaded CSV files containing positional data and maps them into the JSON box structures expected by the frontend.
+- **Python Extraction Script**: Executed via the Node.js backend. Uses PyMuPDF to extract structural vector lines and text blocks from uploaded PDFs, allowing automated recreation of layout grids. Requires `pip install -r requirements.txt`.
 
 ---
 

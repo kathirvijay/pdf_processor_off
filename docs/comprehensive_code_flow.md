@@ -145,7 +145,7 @@ The Node.js server cannot run React. Therefore, it has a vanilla JS/HTML builder
 ### 8.2 PyMuPDF Integration
 A unique capability utilizing Python.
 1. PDF is received via `multer`.
-2. Node.js spawns a child process: `exec(python extract-page2.js temp.pdf)`.
+2. Node.js spawns a child process: `exec(python detect_template_cells.py temp.pdf)`. (Requires `pip install -r requirements.txt`).
 3. **PyMuPDF Extraction**: The Python script reads the binary PDF. It looks for `Page.get_drawings()` which returns all vector paths (rectangles, lines).
 4. **Grid Detection**: It mathematically calculates line intersections to discover distinct cellular bounding boxes.
 5. **Text Association**: It runs `Page.get_text("dict")` to find text blocks and associates them with the nearest bounding box.

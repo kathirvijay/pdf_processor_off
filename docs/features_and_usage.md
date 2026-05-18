@@ -40,9 +40,10 @@ To speed up template creation, you can import existing document structures:
 ## 3. How to Use the Application
 
 ### Step 1: Starting the Application
-1. Start the backend by navigating to the `backend` folder and running `npm run dev`. This spins up the API Gateway (5000), Template Service (5002), PDF Service (5003), and CSV Service (5004).
-2. Start the frontend by navigating to the `frontend` folder and running `npm run dev`.
-3. Open the provided Localhost URL (e.g., `http://localhost:5173`).
+1. **Python Setup (Required for PDF Machine Vision Import)**: Ensure Python 3.0+ is installed. Navigate to the `backend/scripts` directory and run `pip install -r requirements.txt`.
+2. Start the backend by navigating to the `backend` folder and running `npm run dev`. This spins up the API Gateway (5000), Template Service (5002), PDF Service (5003), and CSV Service (5004).
+3. Start the frontend by navigating to the `frontend` folder and running `npm run dev`.
+4. Open the provided Localhost URL (e.g., `http://localhost:5173`).
 
 ### Step 2: Creating a New Template
 1. Upon loading, click **"Create New Template"** or select an existing one from the dropdown in the top navigation bar.

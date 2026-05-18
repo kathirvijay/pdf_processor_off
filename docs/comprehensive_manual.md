@@ -32,7 +32,7 @@ The backend is split into multiple concurrent services to isolate workloads:
 4. **CSV Service (Port 5004)**: A utility service that parses uploaded CSV structures and converts them into canvas box coordinates.
 
 ### 2.3. Python Integration (PyMuPDF)
-For advanced layout importing, the backend relies on a Python script (`extract-page2.js` / Python equivalent) using the `PyMuPDF` library. When a user uploads a PDF, the script analyzes the vector lines (rectangles, strokes) and text blocks to automatically recreate the grid of the document as interactive React boxes.
+For advanced layout importing, the backend relies on a Python script (`detect_template_cells.py`) using the `PyMuPDF` library. When a user uploads a PDF, the script analyzes the vector lines (rectangles, strokes) and text blocks to automatically recreate the grid of the document as interactive React boxes.
 
 ---
 
@@ -51,11 +51,17 @@ PYTHON_PATH=C:\Path\To\python.exe
 ```
 *Note on `STATIC_USER_ID`: Since this offshoot app has no login screen, it binds all created templates to this specific user ID in the database.*
 
-### 3.2. Starting the System
+### 3.2. Python Prerequisites (For PDF Extraction)
+For the advanced PDF Import (machine vision) feature to work, Python and `PyMuPDF` are required:
+1. Ensure **Python 3.0+** is installed on your system.
+2. Navigate to the `backend/scripts` directory.
+3. Run `pip install -r requirements.txt` (or `pip install pymupdf`) to install the required Python packages.
+
+### 3.3. Starting the System
 1. **Backend**: Navigate to the `backend` folder and run `npm install`, followed by `npm run dev`. You will see the Gateway, Template Service, PDF Service, and CSV service start simultaneously.
 2. **Frontend**: Navigate to the `frontend` folder, run `npm install`, and then `npm run dev`. The Vite server will typically start on `http://localhost:5173`.
 
-### 3.3. Authentication Methods
+### 3.4. Authentication Methods
 - **Local Dev Mode**: Operates freely with the static user ID.
 - **Waka Integration Mode**: If the URL contains `?token=eyJ...`, the React `WakaEntryGuard` intercepts the load, verifies the JWT signature against the Gateway, and extracts the `company_id`.
 

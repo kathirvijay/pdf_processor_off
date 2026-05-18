@@ -41,7 +41,13 @@ PYTHON_PATH=/usr/bin/python3
 ```
 *Note*: The `STATIC_USER_ID` is a critical bypass mechanism. It attributes all template creations to a single master account when Waka JWT authentication is not present.
 
-### 2.2 Bootstrapping the Services
+### 2.2 Python Requirements (For PDF Extraction)
+For the PDF Machine Vision Importer to function, Python must be installed and configured:
+1. Ensure **Python 3.0+** is installed on your system.
+2. Navigate to the `backend/scripts` directory.
+3. Run `pip install -r requirements.txt` (or `pip install pymupdf`) to install the required dependencies.
+
+### 2.3 Bootstrapping the Services
 To start the ecosystem:
 1. **Backend Layer**: Navigate to the `backend/` directory. Run `npm run dev`. This concurrently launches:
    - API Gateway (Port 5000)
